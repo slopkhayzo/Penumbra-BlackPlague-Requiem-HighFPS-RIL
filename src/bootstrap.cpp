@@ -3,6 +3,7 @@
 #include "config.h"
 #include "host_validation.h"
 #include "logger.h"
+#include "sdl_mouse_fix.h"
 #include "target_host.h"
 #include "target_layout.h"
 #include "target_mapping.h"
@@ -199,7 +200,8 @@ DWORD WINAPI BootstrapThread(void* const parameter) noexcept {
         !settings.features.mouseOverlay &&
         !settings.features.mouseAxisCorrection &&
         !settings.features.interactionCursorInterpolation &&
-        !settings.features.guiMouseOverlay) {
+        !settings.features.guiMouseOverlay &&
+        !settings.features.mouseMotionFix) {
         logger::Write(L"Diagnostic mapping complete. Telemetry is disabled; no hooks installed.");
         return 0;
     }
@@ -254,6 +256,14 @@ DWORD WINAPI BootstrapThread(void* const parameter) noexcept {
                   L", GUI mouse overlay=" +
                   BoolText(settings.features.guiMouseOverlay) +
                   L".");
+    if (settings.features.mouseMotionFix) {
+        std::wstring mouseError;
+        if (sdl_mouse::Install(GetModuleHandleW(L"SDL.dll"), mouseError)) {
+            logger::Write(L"Mouse motion fix active.");
+        } else {
+            logger::Write(L"Mouse motion fix not applied: " + mouseError + L".");
+        }
+    }
     return 0;
 }
 

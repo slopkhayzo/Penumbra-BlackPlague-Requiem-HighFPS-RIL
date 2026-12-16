@@ -61,6 +61,11 @@ Edit PenumbraBlackPlague.FPSFix.ini. Every feature has its own switch under
   MouseAxisCorrection = false         restores the stock mouse feel, which
                                       turns faster horizontally than
                                       vertically on widescreen displays
+  MouseMotionFix = false              restores the stock mouse reading, which
+                                      counts some motion twice (the view
+                                      skips, mostly with 1000 Hz mice). The
+                                      fix ignores Windows' "Enhance pointer
+                                      precision"; pointer speed still counts
   MotionBlurTiming = true             only relevant if you enable motion blur
                                       in the game; not yet tested
 

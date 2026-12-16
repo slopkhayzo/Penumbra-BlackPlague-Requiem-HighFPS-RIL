@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.24)
 
 project(
     PenumbraBlackPlagueFpsFix
-    VERSION 1.0.0
+    VERSION 1.0.1
     DESCRIPTION "High-frame-rate presentation fix for Penumbra: Black Plague and Requiem"
     LANGUAGES C CXX
 )
@@ -52,6 +52,7 @@ add_library(PenumbraBlackPlagueFpsFix MODULE
     src/presentation_clock.cpp
     src/post_effect_timing.cpp
     src/rigid_transform.cpp
+    src/sdl_mouse_fix.cpp
     src/target_black_plague.cpp
     src/target_host.cpp
     src/target_layout.cpp
@@ -184,6 +185,12 @@ if(BUILD_TESTING)
     pbpfps_add_test(host_validation WINDOWS SOURCES src/host_validation.cpp)
     pbpfps_add_test(config WINDOWS SOURCES src/config.cpp)
     pbpfps_add_test(pattern_scan SOURCES src/pattern_scan.cpp)
+    pbpfps_add_test(sdl_mouse_fix WINDOWS SOURCES
+        src/sdl_mouse_fix.cpp src/pattern_scan.cpp)
+    if(PBPFPS_GAME_DIR AND EXISTS "${PBPFPS_GAME_DIR}/SDL.dll")
+        add_test(NAME sdl_mouse_fix_game_dll
+            COMMAND sdl_mouse_fix_tests "${PBPFPS_GAME_DIR}/SDL.dll")
+    endif()
 
     # Host selection: synthetic images always; the installed retail
     # executables too when PBPFPS_GAME_DIR points at them.

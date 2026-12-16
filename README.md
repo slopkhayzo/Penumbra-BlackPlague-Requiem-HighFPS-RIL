@@ -18,9 +18,13 @@ It is a port of `PenumbraOverture.FPSFix`. One ASI and one INI serve both
 games: both executables live in the same directory, and the plugin identifies
 which one loaded it.
 
-**Current version: 1.0.0-rc1, a release candidate.** It has been played in
+**Current version: 1.0.1-rc1, a release candidate.** It has been played in
 both games without a failure, but neither game has been played through to the
 end with it. See *Status* below.
+
+1.0.1 fixes the view skipping now and then with mice polling at 1000 Hz or
+more (reported on Nexus Mods): SDL 1.2 counted some mouse motion twice, and
+the plugin's per-frame mouse reads made it more frequent.
 
 ## How the host is identified
 
@@ -89,6 +93,11 @@ changes, because the engine destroys nodes without notice (a picked-up item
 crashed the first build); and every active particle emitter is regenerated
 each frame, because the engine builds quads in the view space of the camera
 it is handed.
+
+SDL 1.2 reads relative mouse motion from cursor positions and warps the cursor
+back after each message, so a report that arrives during the warp is counted
+twice. `MouseMotionFix` takes the motion from raw input instead; see
+`src/sdl_mouse_fix.h`, and `tools/sdl_mouse_harness.cpp` for the measurement.
 
 ## Configuration
 

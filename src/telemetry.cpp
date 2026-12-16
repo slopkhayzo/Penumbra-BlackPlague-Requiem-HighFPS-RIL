@@ -14,6 +14,7 @@
 #include "particle_runtime.h"
 #include "pose_runtime.h"
 #include "presentation_clock.h"
+#include "sdl_mouse_fix.h"
 #include "target_layout.h"
 #include "world_runtime.h"
 
@@ -1193,6 +1194,16 @@ void Report(const ULONGLONG now, const ULONGLONG elapsed) {
                                  g_mouseStats.yawCorrections));
         }
         logger::Write(mouseSummary.str());
+        const sdl_mouse::Stats motion = sdl_mouse::TakeStats();
+        std::wostringstream motionSummary;
+        motionSummary << L"Mouse motion fix: reports=" << motion.reports
+                      << L", motions=" << motion.motions << L", warps="
+                      << motion.warps << L", last-warp=("
+                      << motion.warpFrom.x << L"," << motion.warpFrom.y
+                      << L")->(" << motion.warpTo.x << L","
+                      << motion.warpTo.y << L"), surface="
+                      << motion.surface.x << L"x" << motion.surface.y;
+        logger::Write(motionSummary.str());
 
         std::wostringstream eligibilitySummary;
         eligibilitySummary

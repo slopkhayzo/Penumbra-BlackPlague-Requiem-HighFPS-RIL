@@ -20,6 +20,7 @@ struct FeatureSettings {
     bool mouseAxisCorrection = false;
     bool interactionCursorInterpolation = false;
     bool guiMouseOverlay = false;
+    bool mouseMotionFix = false;
 };
 
 struct Settings {

@@ -35,6 +35,8 @@ int main() {
                 "MouseAxisCorrection=yes\r\n"
                 "InteractionCursorInterpolation=on\r\n"
                 "PresentationLimiter=invalid\r\n"
+                "[BlackPlague2]\r\n"
+                "MouseMotionFix=off\r\n"
                 "[Timing]\r\n"
                 "TargetFPS=144\r\n"
                 "[Requiem]\r\n"
@@ -47,7 +49,15 @@ int main() {
         pbpfps::LoadSettings(absolutePath, L"Requiem");
     const pbpfps::Settings blackPlague =
         pbpfps::LoadSettings(absolutePath, L"BlackPlague");
+    const pbpfps::Settings motionFixOff =
+        pbpfps::LoadSettings(absolutePath, L"BlackPlague2");
     DeleteFileW(absolutePath);
+
+    // INI files from 1.0.0 have no MouseMotionFix key.
+    if (!settings.features.mouseMotionFix ||
+        motionFixOff.features.mouseMotionFix) {
+        return Fail("MouseMotionFix default or override");
+    }
 
     // A per-executable section overrides only the keys it names.
     if (requiem.features.renderUnlock ||

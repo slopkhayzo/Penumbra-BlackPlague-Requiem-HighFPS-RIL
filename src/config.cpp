@@ -70,8 +70,9 @@ Settings LoadSettings(const std::wstring& path,
             L"Telemetry", L"ReportIntervalSeconds", 5, path.c_str())),
         1, 3600);
 
-    const auto feature = [&](const wchar_t* const key) noexcept {
-        const bool base = ReadBool(path, L"Features", key, false);
+    const auto feature = [&](const wchar_t* const key,
+                             const bool fallback = false) noexcept {
+        const bool base = ReadBool(path, L"Features", key, fallback);
         if (overrideSection != nullptr && HasKey(path, overrideSection, key)) {
             return ReadBool(path, overrideSection, key, base);
         }
@@ -93,6 +94,8 @@ Settings LoadSettings(const std::wstring& path,
     f.mouseAxisCorrection = feature(L"MouseAxisCorrection");
     f.interactionCursorInterpolation = feature(L"InteractionCursorInterpolation");
     f.guiMouseOverlay = feature(L"GuiMouseOverlay");
+    // On when absent: 1.0.0 INI files do not have the key.
+    f.mouseMotionFix = feature(L"MouseMotionFix", true);
 
     result.targetFps = std::clamp(
         static_cast<int>(GetPrivateProfileIntW(
@@ -108,7 +111,7 @@ bool AnyBehaviorFeatureEnabled(const FeatureSettings& f) noexcept {
            f.ragdollPoseInterpolation || f.particleInterpolation ||
            f.imageTrailTiming || f.motionBlurTiming || f.mouseOverlay ||
            f.mouseAxisCorrection || f.interactionCursorInterpolation ||
-           f.guiMouseOverlay;
+           f.guiMouseOverlay || f.mouseMotionFix;
 }
 
 } // namespace pbpfps
